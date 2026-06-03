@@ -1,0 +1,61 @@
+{
+  "name": "@temir/cli",
+  "type": "module",
+  "version": "0.0.20",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "cli",
+    "stdout",
+    "components",
+    "command-line",
+    "print",
+    "render",
+    "colors",
+    "text"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.cjs",
+      "import": "./dist/index.mjs"
+    },
+    "./*": "./*"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "temir": "./temir-cli.mjs"
+  },
+  "files": [
+    "dist/**/*.cjs",
+    "dist/**/*.mjs",
+    "dist/**/*.d.ts",
+    "temir-cli.mjs"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "build": "unbuild",
+    "dev": "unbuild --stub"
+  },
+  "dependencies": {
+    "@babel/core": "^7.18.13",
+    "@vitejs/plugin-vue": "3.0.1",
+    "@vitejs/plugin-vue-jsx": "2.0.0",
+    "@vue/babel-plugin-jsx": "^1.1.1",
+    "@vue/compiler-sfc": "^3.2.37",
+    "cac": "^6.7.12",
+    "hash-sum": "^2.0.0",
+    "resolve-from": "^5.0.0",
+    "tsup": "^6.2.1",
+    "vite": "3.0.5",
+    "vite-node": "0.21.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.15.1",
+    "unbuild": "^0.7.6"
+  }
+}

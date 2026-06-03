@@ -1,0 +1,27 @@
+{
+  "name": "@temir/playground",
+  "private": true,
+  "description": "Playground for temir",
+  "author": "webfansplz",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "dev": "temir main.ts",
+    "build": "temir build main.ts",
+    "start": "pnpm run build && node dist/main.js"
+
+  },
+  "devDependencies": {
+    "@temir/cli": "workspace:*",
+    "@temir/core": "workspace:*",
+    "@temir/link": "workspace:*",
+    "@temir/select-input": "workspace:*",
+    "@temir/spinner": "workspace:*",
+    "@temir/tab": "workspace:*",
+    "@vitejs/plugin-vue": "^3.0.1",
+    "@vue/runtime-core": "^3.2.37",
+    "vite": "^2.9.14",
+    "vite-node": "^0.19.1",
+    "vue": "^3.2.37"
+  }
+}
