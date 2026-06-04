@@ -15,10 +15,9 @@ const renderder = createRenderer<DOMNode, DOMElement>({
   },
   insert: appendChildNode,
   patchProp(el, key, oldProps, newProps) {
-    if (!diff(oldProps, newProps))
+    const diffResult = diff(oldProps, newProps)
+    if (!Object.keys(diffResult).length)
       return
-    if (!key.startsWith('_temir_'))
-      el[key] = newProps
     updateProps(el, key, newProps)
   },
   setText: setTextNodeValue,
