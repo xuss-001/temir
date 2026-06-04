@@ -208,6 +208,7 @@ export default class Temir {
 
     this.rootNode = dom.createNode('temir-root')
     this.rootNode.onRender = this.createOnRender()
+    this.throttledLog = this.createThrottledLog()
 
     this.createVueApp(node)
   }

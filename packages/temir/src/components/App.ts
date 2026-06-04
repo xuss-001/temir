@@ -34,7 +34,7 @@ export const App = defineComponent<AppProps>({
 
     const activeFocusId = ref<string>()
     const focusables = ref<Focusable[]>([])
-    const isFocusEnabled = ref<boolean>(false)
+    const isFocusEnabled = ref<boolean>(true)
 
     provide('instance', props.instance)
     provide('exit', handleExit)
