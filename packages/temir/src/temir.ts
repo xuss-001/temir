@@ -18,6 +18,14 @@ import { App } from './components/App'
 
 const isCI = process.env.CI === 'false' ? false : originalIsCI
 
+interface Cancelable {
+  cancel?(): void
+}
+
+function isCancelable(fn: unknown): fn is Cancelable {
+  return typeof fn === 'function' && typeof (fn as Cancelable).cancel === 'function'
+}
+
 export interface TemirOptions {
   stdout: NodeJS.WriteStream
   stdin: NodeJS.ReadStream
@@ -31,7 +39,7 @@ export interface TemirOptions {
 export default class Temir {
   private readonly options: TemirOptions
   private readonly log: LogUpdate
-  private readonly throttledLog: LogUpdate | DebouncedFunc<LogUpdate>
+  private throttledLog: LogUpdate | DebouncedFunc<LogUpdate>
   // Ignore last render after unmounting a tree to prevent empty output before exit
   private isUnmounted: boolean
   private rootNode: dom.DOMElement
@@ -43,25 +51,42 @@ export default class Temir {
   private vueApp: VueAppInstance
   private logTimer: NodeJS.Timer
 
+  private createOnRender(): (() => void) | DebouncedFunc<() => void> {
+    return this.options.debug
+      ? this.onRender
+      : throttle(this.onRender, 32, { leading: true, trailing: true })
+  }
+
+  private createThrottledLog(): LogUpdate | DebouncedFunc<LogUpdate> {
+    return this.options.debug
+      ? this.log
+      : throttle(this.log, undefined, { leading: true, trailing: true })
+  }
+
+  private cleanupResources(): void {
+    clearInterval(this.logTimer)
+
+    if (isCancelable(this.rootNode?.onRender)) {
+      this.rootNode.onRender.cancel()
+    }
+
+    if (this.rootNode?.yogaNode) {
+      cleanupYogaNode(this.rootNode.yogaNode)
+    }
+
+    if (isCancelable(this.throttledLog)) {
+      this.throttledLog.cancel()
+    }
+  }
+
   constructor(options: TemirOptions) {
     autoBind(this)
 
     this.options = options
     this.rootNode = dom.createNode('temir-root')
     this.log = logUpdate.create(options.stdout)
-    this.rootNode.onRender = options.debug
-      ? this.onRender : throttle(this.onRender, 32, {
-        leading: true,
-        trailing: true,
-      })
-
-    this.throttledLog = options.debug
-      ? this.log
-      : throttle(this.log, undefined, {
-        leading: true,
-        trailing: true,
-      })
-
+    this.rootNode.onRender = this.createOnRender()
+    this.throttledLog = this.createThrottledLog()
 
     this.logTimer = null
 
@@ -178,56 +203,20 @@ export default class Temir {
   }
 
   render(node: Component) {
-    clearInterval(this.logTimer)
-
-    if (this.rootNode?.onRender && typeof (this.rootNode.onRender as any).cancel === 'function') {
-      (this.rootNode.onRender as any).cancel()
-    }
-
-    if (this.rootNode?.yogaNode) {
-      cleanupYogaNode(this.rootNode.yogaNode)
-    }
-
-    if (typeof (this.throttledLog as any).cancel === 'function') {
-      (this.throttledLog as any).cancel()
-    }
-
+    this.cleanupResources()
     this.vueApp?.unmount()
 
     this.rootNode = dom.createNode('temir-root')
-    this.rootNode.onRender = this.options.debug
-      ? this.onRender : throttle(this.onRender, 32, {
-        leading: true,
-        trailing: true,
-      })
-
-    this.throttledLog = this.options.debug
-      ? this.log
-      : throttle(this.log, undefined, {
-        leading: true,
-        trailing: true,
-      })
+    this.rootNode.onRender = this.createOnRender()
 
     this.createVueApp(node)
   }
 
   unmount(error?: Error | number | null): void {
-    clearInterval(this.logTimer)
     if (this.isUnmounted)
       return
 
-    if (this.rootNode?.onRender && typeof (this.rootNode.onRender as any).cancel === 'function') {
-      (this.rootNode.onRender as any).cancel()
-    }
-
-    if (this.rootNode?.yogaNode) {
-      cleanupYogaNode(this.rootNode.yogaNode)
-    }
-
-    if (typeof (this.throttledLog as any).cancel === 'function') {
-      (this.throttledLog as any).cancel()
-    }
-
+    this.cleanupResources()
     this.onRender()
     this.unsubscribeExit()
 

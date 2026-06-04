@@ -119,7 +119,7 @@ export const App = defineComponent<AppProps>({
     }
 
     function focus(id: string): void {
-      const hasFocusableId = focusables.value?.some(
+      const hasFocusableId = focusables.value.some(
         focusable => focusable?.id === id,
       )
       if (hasFocusableId)
@@ -136,7 +136,7 @@ export const App = defineComponent<AppProps>({
       if (input === ESC && activeFocusId.value)
         activeFocusId.value = undefined
 
-      if (isFocusEnabled.value && focusables.value?.length > 0) {
+      if (isFocusEnabled.value && focusables.value.length > 0) {
         if (input === TAB)
           focusNext()
 
