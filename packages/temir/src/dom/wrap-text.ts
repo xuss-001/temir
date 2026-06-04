@@ -22,8 +22,7 @@ export default (
       hard: true,
     })
   }
-
-  if (wrapType?.startsWith('truncate')) {
+  else if (wrapType?.startsWith('truncate')) {
     let position: 'end' | 'middle' | 'start' = 'end'
 
     if (wrapType === 'truncate-middle')
@@ -33,6 +32,9 @@ export default (
       position = 'start'
 
     wrappedText = cliTruncate(text, maxWidth, { position })
+  }
+  else if (wrapType) {
+    console.warn(`[temir] Unknown textWrap type: "${wrapType}", expected "wrap", "truncate", "truncate-middle", or "truncate-start"`)
   }
 
   cache[cacheKey] = wrappedText

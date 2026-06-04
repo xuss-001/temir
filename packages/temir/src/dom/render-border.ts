@@ -7,11 +7,15 @@ export default (x: number, y: number, node: DOMNode, output: Output): void => {
   if (typeof node.style.borderStyle === 'string' && node.yogaNode) {
     const width = node.yogaNode.getComputedWidth()
     const height = node.yogaNode.getComputedHeight()
+
+    if (width < 2 || height < 2)
+      return
+
     const color = node.style.borderColor
     const box = cliBoxes[node.style.borderStyle]
 
-    const horizontalRepeatCount = Math.max(0, width - 2)
-    const verticalRepeatCount = Math.max(0, height - 2)
+    const horizontalRepeatCount = width - 2
+    const verticalRepeatCount = height - 2
 
     const topBorder = colorize(
       box.topLeft + box.horizontal.repeat(horizontalRepeatCount) + box.topRight,
