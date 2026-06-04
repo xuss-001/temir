@@ -8,7 +8,7 @@ export default (x: number, y: number, node: DOMNode, output: Output): void => {
     const width = node.yogaNode.getComputedWidth()
     const height = node.yogaNode.getComputedHeight()
 
-    if (width < 2 || height < 2)
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width < 2 || height < 2)
       return
 
     const color = node.style.borderColor
