@@ -1,7 +1,6 @@
 // @ts-nocheck
 
 import { createRenderer } from '@vue/runtime-core'
-import { diff } from 'object-diff-patch'
 import type { DOMElement, DOMNode } from './dom'
 import { appendChildNode, cleanupYogaNode, createElement, createTextNode, removeChildNode, setTextNodeValue, updateProps } from './dom'
 
@@ -14,11 +13,10 @@ const renderder = createRenderer<DOMNode, DOMElement>({
     return createTextNode(text)
   },
   insert: appendChildNode,
-  patchProp(el, key, oldProps, newProps) {
-    const diffResult = diff(oldProps, newProps)
-    if (!Object.keys(diffResult).length)
+  patchProp(el, key, oldValue, newValue) {
+    if (oldValue === newValue)
       return
-    updateProps(el, key, newProps)
+    updateProps(el, key, newValue)
   },
   setText: setTextNodeValue,
   setElementText: setTextNodeValue,
