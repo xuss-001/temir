@@ -8,6 +8,7 @@ import patchConsole from 'patch-console'
 import ansiEscapes from 'ansi-escapes'
 import autoBind from 'auto-bind'
 import * as dom from './dom'
+import { cleanupYogaNode } from './dom'
 import renderer from './createRenderer'
 import type { LogUpdate } from './log-update'
 import logUpdate from './log-update'
@@ -177,21 +178,55 @@ export default class Temir {
   }
 
   render(node: Component) {
+    clearInterval(this.logTimer)
+
+    if (this.rootNode?.onRender && typeof (this.rootNode.onRender as any).cancel === 'function') {
+      (this.rootNode.onRender as any).cancel()
+    }
+
+    if (this.rootNode?.yogaNode) {
+      cleanupYogaNode(this.rootNode.yogaNode)
+    }
+
+    if (typeof (this.throttledLog as any).cancel === 'function') {
+      (this.throttledLog as any).cancel()
+    }
+
+    this.vueApp?.unmount()
+
     this.rootNode = dom.createNode('temir-root')
     this.rootNode.onRender = this.options.debug
       ? this.onRender : throttle(this.onRender, 32, {
         leading: true,
         trailing: true,
       })
-    // this.vueApp?.unmount()
+
+    this.throttledLog = this.options.debug
+      ? this.log
+      : throttle(this.log, undefined, {
+        leading: true,
+        trailing: true,
+      })
+
     this.createVueApp(node)
-    // this.onRender()
   }
 
   unmount(error?: Error | number | null): void {
     clearInterval(this.logTimer)
     if (this.isUnmounted)
       return
+
+    if (this.rootNode?.onRender && typeof (this.rootNode.onRender as any).cancel === 'function') {
+      (this.rootNode.onRender as any).cancel()
+    }
+
+    if (this.rootNode?.yogaNode) {
+      cleanupYogaNode(this.rootNode.yogaNode)
+    }
+
+    if (typeof (this.throttledLog as any).cancel === 'function') {
+      (this.throttledLog as any).cancel()
+    }
 
     this.onRender()
     this.unsubscribeExit()

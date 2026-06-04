@@ -1,6 +1,6 @@
 export default {
   has(key) {
-    return !!global[key]
+    return Object.prototype.hasOwnProperty.call(global, key)
   },
   get(key) {
     return global[key]

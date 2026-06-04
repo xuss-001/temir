@@ -17,7 +17,10 @@ const create = (stream: Writable, { showCursor = false } = {}): LogUpdate => {
 
   const render = (str: string) => {
     if (!showCursor && !hasHiddenCursor) {
-      cliCursor.hide()
+      try {
+        cliCursor.hide()
+      }
+      catch {}
       hasHiddenCursor = true
     }
 
@@ -26,12 +29,18 @@ const create = (stream: Writable, { showCursor = false } = {}): LogUpdate => {
       return
 
     previousOutput = output
-    stream.write(ansiEscapes.eraseLines(previousLineCount) + output)
+    try {
+      stream.write(ansiEscapes.eraseLines(previousLineCount) + output)
+    }
+    catch {}
     previousLineCount = output.split('\n').length
   }
 
   render.clear = () => {
-    stream.write(ansiEscapes.eraseLines(previousLineCount))
+    try {
+      stream.write(ansiEscapes.eraseLines(previousLineCount))
+    }
+    catch {}
     previousOutput = ''
     previousLineCount = 0
   }
@@ -40,7 +49,10 @@ const create = (stream: Writable, { showCursor = false } = {}): LogUpdate => {
     previousOutput = ''
     previousLineCount = 0
     if (!showCursor) {
-      cliCursor.show()
+      try {
+        cliCursor.show()
+      }
+      catch {}
       hasHiddenCursor = false
     }
   }
