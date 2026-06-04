@@ -9,7 +9,7 @@ export interface IndicatorProps {
  * Indicator.
  */
 const Indicator = defineComponent<IndicatorProps>({
-  name: 'TWrap',
+  name: 'Indicator',
   props: ([
     'isSelected',
   ] as undefined),

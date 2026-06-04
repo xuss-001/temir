@@ -90,7 +90,7 @@ const TSelectInput = defineComponent<TSelectInputProps>({
       selectedIndex.value = value
     }
 
-    const slicedItems = ref(null)
+    const slicedItems = ref<any[]>([])
 
 
     function onHandle(input, key) {
@@ -103,7 +103,7 @@ const TSelectInput = defineComponent<TSelectInputProps>({
         const lastIndex = (hasLimit ? limit : items.length) - 1
         const atFirstIndex = selectedIndex.value === 0
         const nextIndex = hasLimit ? selectedIndex.value : lastIndex
-        const nextRotateIndex = atFirstIndex ? rotateIndex.value + 1 : rotateIndex
+        const nextRotateIndex = atFirstIndex ? rotateIndex.value + 1 : rotateIndex.value
         const nextSelectedIndex = atFirstIndex
           ? nextIndex
           : selectedIndex.value - 1
@@ -139,7 +139,7 @@ const TSelectInput = defineComponent<TSelectInputProps>({
 
       if (key.return) {
         slicedItems.value = hasLimit
-          ? arrayRotate(items, rotateIndex).slice(0, limit)
+          ? arrayRotate(items, rotateIndex.value).slice(0, limit)
           : items
 
         if (typeof onSelect === 'function')
@@ -155,7 +155,7 @@ const TSelectInput = defineComponent<TSelectInputProps>({
       const limit = hasLimit ? Math.min(customLimit!, value.length) : value.length
 
       slicedItems.value = hasLimit
-        ? arrayRotate(items, rotateIndex).slice(0, limit)
+        ? arrayRotate(props.items, rotateIndex.value).slice(0, limit)
         : value
     }, {
       immediate: true

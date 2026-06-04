@@ -9,7 +9,7 @@ export interface ItemProps {
  * SelectInputItem.
  */
 const SelectInputItem = defineComponent<ItemProps>({
-  name: 'TWrap',
+  name: 'SelectInputItem',
   props: ([
     'isSelected',
     'label',
