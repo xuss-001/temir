@@ -101,7 +101,7 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
 
       activeTab.value = id
       const activeChild = children?.[id]
-      const name = activeChild?.props?.name ?? id
+      const name = activeChild?.props?.name ?? String(id)
       onChange?.(name, activeChild)
     }
 
@@ -194,7 +194,7 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
         )
         : 0
 
-      onTabChange(initialTabIndex)
+      onTabChange(initialTabIndex >= 0 ? initialTabIndex : 0)
     })
 
     onUnmounted(() => {
