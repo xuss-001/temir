@@ -1,6 +1,6 @@
 import type { ComponentOptions } from 'vue'
 import { computed, defineComponent, h, ref, watch } from 'vue'
-import { TBox, useInput } from '@temir/core'
+import { TBox, useInput, type Key } from '@temir/core'
 import arrayRotate from 'arr-rotate'
 import type { ItemProps } from './Item'
 import SelectInputItem from './Item'
@@ -72,7 +72,6 @@ const TSelectInput = defineComponent<TSelectInputProps>({
   setup(props) {
     const {
       items = [],
-      isFocused = true,
       initialIndex = 0,
       limit: customLimit,
       indicatorComponent = Indicator,
@@ -93,7 +92,7 @@ const TSelectInput = defineComponent<TSelectInputProps>({
     const slicedItems = ref<any[]>([])
 
 
-    function onHandle(input, key) {
+    function onHandle(input: string, key: Key) {
       const items = props.items
       const hasLimit
         = typeof customLimit === 'number' && items.length > customLimit
@@ -147,7 +146,7 @@ const TSelectInput = defineComponent<TSelectInputProps>({
       }
     }
 
-    useInput(onHandle, { isActive: isFocused })
+    useInput(onHandle, { isActive: props.isFocused ?? true })
 
     watch(() => props.items, (value) => {
       const hasLimit
