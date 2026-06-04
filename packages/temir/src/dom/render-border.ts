@@ -4,24 +4,27 @@ import colorize from './colorize'
 import type { DOMNode } from '.'
 
 export default (x: number, y: number, node: DOMNode, output: Output): void => {
-  if (typeof node.style.borderStyle === 'string') {
-    const width = node.yogaNode!.getComputedWidth()
-    const height = node.yogaNode!.getComputedHeight()
+  if (typeof node.style.borderStyle === 'string' && node.yogaNode) {
+    const width = node.yogaNode.getComputedWidth()
+    const height = node.yogaNode.getComputedHeight()
     const color = node.style.borderColor
     const box = cliBoxes[node.style.borderStyle]
 
+    const horizontalRepeatCount = Math.max(0, width - 2)
+    const verticalRepeatCount = Math.max(0, height - 2)
+
     const topBorder = colorize(
-      box.topLeft + box.horizontal.repeat(width - 2) + box.topRight,
+      box.topLeft + box.horizontal.repeat(horizontalRepeatCount) + box.topRight,
       color,
       'foreground',
     )
 
     const verticalBorder = (
       `${colorize(box.vertical, color, 'foreground')}\n`
-    ).repeat(height - 2)
+    ).repeat(verticalRepeatCount)
 
     const bottomBorder = colorize(
-      box.bottomLeft + box.horizontal.repeat(width - 2) + box.bottomRight,
+      box.bottomLeft + box.horizontal.repeat(horizontalRepeatCount) + box.bottomRight,
       color,
       'foreground',
     )

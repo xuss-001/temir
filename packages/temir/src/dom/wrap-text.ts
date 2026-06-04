@@ -11,7 +11,7 @@ export default (
 ): string => {
   const cacheKey = text + String(maxWidth) + String(wrapType)
 
-  if (cache[cacheKey])
+  if (Object.prototype.hasOwnProperty.call(cache, cacheKey))
     return cache[cacheKey]
 
   let wrappedText = text
@@ -23,7 +23,7 @@ export default (
     })
   }
 
-  if (wrapType!.startsWith('truncate')) {
+  if (wrapType?.startsWith('truncate')) {
     let position: 'end' | 'middle' | 'start' = 'end'
 
     if (wrapType === 'truncate-middle')

@@ -15,7 +15,7 @@ export default (text: string): Output => {
     }
   }
 
-  if (cache[text])
+  if (Object.prototype.hasOwnProperty.call(cache, text))
     return cache[text]
 
   const width = widestLine(text)
