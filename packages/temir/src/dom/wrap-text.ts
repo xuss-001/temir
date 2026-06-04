@@ -34,7 +34,10 @@ export default (
     wrappedText = cliTruncate(text, maxWidth, { position })
   }
   else if (wrapType) {
-    process.stderr.write(`[temir] Unknown textWrap type: "${wrapType}", expected "wrap", "truncate", "truncate-middle", or "truncate-start"\n`)
+    try {
+      process.stderr.write(`[temir] Unknown textWrap type: "${wrapType}", expected "wrap", "truncate", "truncate-middle", or "truncate-start"\n`)
+    }
+    catch {}
   }
 
   cache[cacheKey] = wrappedText
