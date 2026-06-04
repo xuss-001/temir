@@ -25,17 +25,24 @@ const TSpinner = defineComponent<TSpinnerProps>({
   setup(props) {
     const spinner = computed(() => spinners[props.type ?? 'dots'])
     const frame = ref(0)
-    let timer = null
+    const timer = ref<number | null>(null)
     onMounted(() => {
-      timer = setInterval(() => {
-        frame.value = (frame.value + 1) % spinner.value?.frames?.length
-      }, spinner.value.interval)
+      const frames = spinner.value?.frames
+      const interval = spinner.value?.interval
+      if (frames && interval) {
+        timer.value = setInterval(() => {
+          frame.value = (frame.value + 1) % frames.length
+        }, interval)
+      }
     })
     onUnmounted(() => {
-      clearInterval(timer)
+      if (timer.value) {
+        clearInterval(timer.value)
+        timer.value = null
+      }
     })
     return () => {
-      return h(TText, {}, spinner.value?.frames[frame.value])
+      return h(TText, {}, spinner.value?.frames?.[frame.value] ?? '')
     }
   },
 })

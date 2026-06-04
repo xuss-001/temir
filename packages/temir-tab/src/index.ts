@@ -100,7 +100,9 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
       const { onChange } = props
 
       activeTab.value = id
-      onChange(id)
+      const activeChild = children?.[id]
+      const name = activeChild?.props?.name ?? id
+      onChange?.(name, activeChild)
     }
 
     function moveToNextTab() {
@@ -131,8 +133,7 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
 
       switch (key.name) {
         case 'tab': {
-          if (!useTab || isFocused !== null) {
-            // if isFocused != null, then the focus is managed by ink and thus we can not use this key
+          if (!useTab || isFocused !== undefined) {
             return
           }
 
@@ -180,15 +181,13 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
       } = props
 
       if (isRawModeSupported && stdin) {
-        // use temir / node `setRawMode` to read key-by-key
         if (setRawMode)
           setRawMode(true)
 
         readline.emitKeypressEvents(stdin)
-        stdin.on('keypress', onKeyPress.bind(this))
+        stdin.on('keypress', onKeyPress)
       }
 
-      // select defaultValue if it's valid otherwise select the first tab on component mount
       const initialTabIndex = defaultValue
         ? children?.findIndex(
           child => child.props.name === defaultValue,
@@ -203,9 +202,9 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
 
       if (isRawModeSupported && stdin) {
         if (setRawMode)
-          setRawMode(false) // remove set raw mode, as it might interfere with CTRL-C
+          setRawMode(false)
 
-        stdin.removeListener('keypress', onKeyPress.bind(this))
+        stdin.removeListener('keypress', onKeyPress)
       }
     })
 
