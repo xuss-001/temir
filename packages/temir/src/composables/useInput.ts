@@ -169,9 +169,13 @@ export const useInput = (inputHandler: Handler, options: Options = { isActive: t
       inputHandler(input, key)
   }
 
-  watchEffect(() => {
-    stdin?.off('data', handleData)
-    stdin?.on('data', handleData)
+  watchEffect((onCleanup) => {
+    if (options.isActive)
+      stdin?.on('data', handleData)
+
+    onCleanup(() => {
+      stdin?.off('data', handleData)
+    })
   })
 }
 

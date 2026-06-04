@@ -154,30 +154,30 @@ const applyPositionStyles = (node: Yoga.YogaNode, style: Styles): void => {
 
 const applyMarginStyles = (node: Yoga.YogaNode, style: Styles): void => {
   if ('marginLeft' in style)
-    node.setMargin(Yoga.EDGE_START, style.marginLeft || 0)
+    node.setMargin(Yoga.EDGE_START, style.marginLeft ?? 0)
 
   if ('marginRight' in style)
-    node.setMargin(Yoga.EDGE_END, style.marginRight || 0)
+    node.setMargin(Yoga.EDGE_END, style.marginRight ?? 0)
 
   if ('marginTop' in style)
-    node.setMargin(Yoga.EDGE_TOP, style.marginTop || 0)
+    node.setMargin(Yoga.EDGE_TOP, style.marginTop ?? 0)
 
   if ('marginBottom' in style)
-    node.setMargin(Yoga.EDGE_BOTTOM, style.marginBottom || 0)
+    node.setMargin(Yoga.EDGE_BOTTOM, style.marginBottom ?? 0)
 }
 
 const applyPaddingStyles = (node: Yoga.YogaNode, style: Styles): void => {
   if ('paddingLeft' in style)
-    node.setPadding(Yoga.EDGE_LEFT, style.paddingLeft || 0)
+    node.setPadding(Yoga.EDGE_LEFT, style.paddingLeft ?? 0)
 
   if ('paddingRight' in style)
-    node.setPadding(Yoga.EDGE_RIGHT, style.paddingRight || 0)
+    node.setPadding(Yoga.EDGE_RIGHT, style.paddingRight ?? 0)
 
   if ('paddingTop' in style)
-    node.setPadding(Yoga.EDGE_TOP, style.paddingTop || 0)
+    node.setPadding(Yoga.EDGE_TOP, style.paddingTop ?? 0)
 
   if ('paddingBottom' in style)
-    node.setPadding(Yoga.EDGE_BOTTOM, style.paddingBottom || 0)
+    node.setPadding(Yoga.EDGE_BOTTOM, style.paddingBottom ?? 0)
 }
 
 const applyFlexStyles = (node: YogaNode, style: Styles): void => {
@@ -218,7 +218,7 @@ const applyFlexStyles = (node: YogaNode, style: Styles): void => {
   }
 
   if ('alignItems' in style) {
-    if (style.alignItems === 'stretch' || !style.alignItems)
+    if (style.alignItems === 'stretch' || style.alignItems == null)
       node.setAlignItems(Yoga.ALIGN_STRETCH)
 
     if (style.alignItems === 'flex-start')
@@ -232,7 +232,7 @@ const applyFlexStyles = (node: YogaNode, style: Styles): void => {
   }
 
   if ('alignSelf' in style) {
-    if (style.alignSelf === 'auto' || !style.alignSelf)
+    if (style.alignSelf === 'auto' || style.alignSelf == null)
       node.setAlignSelf(Yoga.ALIGN_AUTO)
 
     if (style.alignSelf === 'flex-start')
@@ -246,7 +246,7 @@ const applyFlexStyles = (node: YogaNode, style: Styles): void => {
   }
 
   if ('justifyContent' in style) {
-    if (style.justifyContent === 'flex-start' || !style.justifyContent)
+    if (style.justifyContent === 'flex-start' || style.justifyContent == null)
       node.setJustifyContent(Yoga.JUSTIFY_FLEX_START)
 
     if (style.justifyContent === 'center')
