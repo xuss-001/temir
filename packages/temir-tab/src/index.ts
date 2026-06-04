@@ -79,7 +79,7 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
   ] as undefined),
   setup(props, { slots }) {
     const activeTab = ref(0)
-    const children = slots.default()
+    const children = computed(() => slots.default())
 
     const isColumn = computed(() => (props.flexDirection === 'column' || props.flexDirection === 'column-reverse'))
     const normalizedSeparator = computed(() => {
@@ -100,19 +100,19 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
       const { onChange } = props
 
       activeTab.value = id
-      const activeChild = children?.[id]
+      const activeChild = children.value?.[id]
       const name = activeChild?.props?.name ?? String(id)
       onChange?.(name, activeChild)
     }
 
     function moveToNextTab() {
       const nextTabid = activeTab.value + 1
-      onTabChange(nextTabid > children.length - 1 ? 0 : nextTabid)
+      onTabChange(nextTabid > children.value.length - 1 ? 0 : nextTabid)
     }
 
     function moveToPreviousTab() {
       const prevTabid = activeTab.value - 1
-      onTabChange(prevTabid < 0 ? children.length - 1 : prevTabid)
+      onTabChange(prevTabid < 0 ? children.value.length - 1 : prevTabid)
     }
 
     function onKeyPress(ch: string,
@@ -189,7 +189,7 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
       }
 
       const initialTabIndex = defaultValue
-        ? children?.findIndex(
+        ? children.value?.findIndex(
           child => child.props.name === defaultValue,
         )
         : 0
@@ -234,12 +234,10 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
     }
 
     return () => {
-      const children = slots.default()
-
       return h(TBox, {
         flexDirection: props.flexDirection,
         width: props.width,
-      }, normalizeChild(children))
+      }, normalizeChild(children.value))
     }
   },
 })
