@@ -71,7 +71,6 @@ const TSelectInput = defineComponent<TSelectInputProps>({
   ] as undefined),
   setup(props) {
     const {
-      initialIndex = 0,
       limit: customLimit,
       indicatorComponent = Indicator,
       itemComponent = SelectInputItem,
@@ -83,7 +82,9 @@ const TSelectInput = defineComponent<TSelectInputProps>({
       rotateIndex.value = value
     }
 
-    const selectedIndex = ref(initialIndex)
+    const itemsLength = props.items?.length ?? 0
+    const initialIndexClamped = Math.max(0, Math.min(props.initialIndex ?? 0, Math.max(0, itemsLength - 1)))
+    const selectedIndex = ref(initialIndexClamped)
     function setSelectedIndex(value) {
       selectedIndex.value = value
     }
@@ -151,6 +152,10 @@ const TSelectInput = defineComponent<TSelectInputProps>({
       const hasLimit
         = typeof customLimit === 'number' && value.length > customLimit
       const limit = hasLimit ? Math.min(customLimit!, value.length) : value.length
+
+      const maxIndex = Math.max(0, value.length - 1)
+      if (selectedIndex.value > maxIndex)
+        selectedIndex.value = maxIndex
 
       slicedItems.value = hasLimit
         ? arrayRotate(props.items, rotateIndex.value).slice(0, limit)
