@@ -83,7 +83,7 @@ const TabsWithStdin = defineComponent<TabsWithStdinProps>({
 
     const isColumn = computed(() => (props.flexDirection === 'column' || props.flexDirection === 'column-reverse'))
     const normalizedSeparator = computed(() => {
-      const separatorWidth = props.width || 6
+      const separatorWidth = props.width ?? 6
       return props.separator ?? (isColumn.value
         ? new Array(separatorWidth).fill('─').join('')
         : ' | ')

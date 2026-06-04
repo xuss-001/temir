@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, onMounted, onUnmounted, ref } from 'vue'
+import { computed, defineComponent, h, onUnmounted, ref, watchEffect } from 'vue'
 import spinners from 'cli-spinners'
 import type { SpinnerName } from 'cli-spinners'
 import { TText } from '@temir/core'
@@ -25,22 +25,33 @@ const TSpinner = defineComponent<TSpinnerProps>({
   setup(props) {
     const spinner = computed(() => spinners[props.type ?? 'dots'])
     const frame = ref(0)
-    const timer = ref<number | null>(null)
-    onMounted(() => {
+    let timer: number | null = null
+
+    watchEffect((onCleanup) => {
       const frames = spinner.value?.frames
       const interval = spinner.value?.interval
+
       if (frames && interval) {
-        timer.value = setInterval(() => {
+        timer = setInterval(() => {
           frame.value = (frame.value + 1) % frames.length
         }, interval)
       }
+
+      onCleanup(() => {
+        if (timer) {
+          clearInterval(timer)
+          timer = null
+        }
+      })
     })
+
     onUnmounted(() => {
-      if (timer.value) {
-        clearInterval(timer.value)
-        timer.value = null
+      if (timer) {
+        clearInterval(timer)
+        timer = null
       }
     })
+
     return () => {
       return h(TText, {}, spinner.value?.frames?.[frame.value] ?? '')
     }
