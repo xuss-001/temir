@@ -71,7 +71,6 @@ const TSelectInput = defineComponent<TSelectInputProps>({
   ] as undefined),
   setup(props) {
     const {
-      items = [],
       initialIndex = 0,
       limit: customLimit,
       indicatorComponent = Indicator,
@@ -157,6 +156,7 @@ const TSelectInput = defineComponent<TSelectInputProps>({
         ? arrayRotate(props.items, rotateIndex.value).slice(0, limit)
         : value
     }, {
+      deep: true,
       immediate: true
     })
 
